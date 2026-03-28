@@ -3,9 +3,13 @@ import { authOptions } from '@/lib/auth'
 import { google } from 'googleapis'
 import { NextRequest, NextResponse } from 'next/server'
 
-type GSCRow = NonNullable<
-  Awaited<ReturnType<ReturnType<typeof google.searchconsole>['searchanalytics']['query']>>['data']['rows']
->[number]
+type GSCRow = {
+  keys?: string[] | null
+  clicks?: number | null
+  impressions?: number | null
+  ctr?: number | null
+  position?: number | null
+}
 
 function getDateRange(offsetDays: number, spanDays: number): { startDate: string; endDate: string } {
   const end = new Date()
